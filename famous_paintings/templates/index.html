@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eser Takip</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- DataTables CSS -->
+  <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+  <style>
+    body { background-color: #f8f9fa; }
+    .navbar { background: linear-gradient(135deg, #1a237e, #283593); }
+    .btn-tab { margin-right: 5px; border-radius: 20px; font-weight: 500; }
+    .btn-tab.active { background-color: #fff; color: #1a237e !important; border-color: #1a237e; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    .table-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 20px; }
+    .query-section { margin-top: 40px; background: #fff; padding: 20px; border-radius: 10px; border-top: 4px solid #ff9800; }
+    h2 { color: #1a237e; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Menü -->
+  <nav class="navbar navbar-expand-lg navbar-dark mb-3">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/"> Eser Takip</a>
+      <div class="d-flex">
+        {% for tab_key, tab_name in tablar.items() %}
+          <a href="/?tab={{ tab_key }}" class="btn btn-outline-light btn-tab {{ 'active' if aktif_tab == tab_key else '' }}">
+            {{ tab_name }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- TABLO GÖRÜNÜMÜ -->
+    <div class="table-container">
+      <h2 class="mb-3">{{ tablar[aktif_tab] }} Verileri</h2>
+
+      {% if veriler %}
+      <table id="mainTable" class="table table-hover table-striped w-100">
+        <thead class="table-dark">
+          <tr>
+            {% for kolon in kolonlar %}
+              <th>{{ kolon }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for satir in veriler %}
+          <tr>
+            {% for hucre in satir %}
+              <td>{{ hucre }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="text-muted text-center">Veri bulunamadı.</p>
+      {% endif %}
+    </div>
+
+    <!-- SORGULAR BÖLÜMÜ -->
+    <div class="query-section">
+      <h3>📊 Analiz Sorguları</h3>
+            <form action="/sorgu" method="post" class="row g-3 align-items-end mb-3">
+        <div class="col-md-8">
+          <select name="sorgu_id" class="form-select form-select-lg">
+            <option value="1">1. En çok eseri olan ressamlar</option>
+            <option value="2">2. Şehir bazlı müze dağılımı</option>
+            <option value="3">3. Tür bazlı eser sayısı</option>
+            <option value="4">4. Birden fazla konuya sahip eserler</option>
+            <option value="5">5. Ressam üslubu bazlı eser sayısı</option>
+            <option value="6">6. Yoğunluk analizi</option>
+            <option value="7">7. Pazartesi kapalı olan müzeler</option>
+            <option value="8">8. Müzelerin ortalama açık kalma süresi</option>
+            <option value="9">9. Birden fazla müzede eseri bulunan ressamlar</option>
+            <option value="10">10. En büyük alana sahip eserler</option>
+            <option value="11">11. Moscow şehrindeki sanat eserleri</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-primary btn-lg w-100">🔍 Sorguyu Çalıştır</button>
+        </div>
+      </form>
+
+      {% if sorgu_sonuclar %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-success">
+          <thead>
+            <tr>
+              {% for h in sorgu_basliklar %}<th>{{ h }}</th>{% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in sorgu_sonuclar %}
+              <tr>
+                {% for cell in row %}<td>{{ cell }}</td>{% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- DataTables JS -->
+  <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      $('#mainTable').DataTable({
+        language: {
+          url: "//cdn.datatables.net/plug-ins/1.13.4/i18n/tr.json"
+        },
+        paging: true,
+        searching: true,
+        ordering: true,
+        pageLength: 25,
+        lengthMenu: [[25, 50, 100, -1], [25, 50, 100, "Tümü"]]
+      });
+    });
+  </script>
+</body>
+</html>
