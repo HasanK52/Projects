@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stok Takip Programı ile envanterinizi kolayca yönetin. Hızlı, güvenilir ve kullanıcı dostu stok yönetimi çözümleri.">
+    <title>Stok Takip Programı | Envanter Yönetim Çözümü</title>
+    <style>
+
+        body {
+
+            font-family: 'Roboto', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            margin: 0;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        body img{
+            max-width: 220px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0078D7, #005bb5);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            padding-right: 17em;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            margin-left: 10rem;
+        }
+
+        header h2{
+            position: absolute;
+            top: 10px;
+            right: 70px;
+            font-size: 5rem;
+            color: #39FF14;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #f1f1f1;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero button {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            color: white;
+            background: #0078D7;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .hero button:hover {
+            background: #005bb5;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .feature {
+            background: #f1f1f1;
+            border-radius: 8px;
+            padding: 2rem;
+            width: 260px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: #0078D7;
+        }
+
+        .feature p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            background: #f9f9f9;
+            justify-content: center;
+            align-items: center;
+            object-fit: contain;
+        }
+
+        .gallery img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: auto;
+            padding: 10px;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #0078D7;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta button {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            color: #0078D7;
+            background: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .cta button:hover {
+            background: #005bb5;
+            color: white;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <img src="http://localhost/img/logo.webp" alt="Logo" align="left"><style type="text/css">
+        img {
+            padding-left: 5em;
+            padding-top: 2em;
+            width: 270px;
+            height: auto;
+        }
+    </style>
+    <header>
+        <h2>RAX</h2>
+        <h1>Stok Takip Programı</h1>
+        <p>Envanterinizi kolayca yönetin, iş süreçlerinizi optimize edin!</p>
+        <nav>
+            <a href="#features">Özellikler</a>
+            <a href="#gallery">Galeri</a>
+            <a href="#cta">Fiyatlandırma</a>
+            <a href="http://localhost/proje/iletisim.php">İletişim</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Stok Yönetiminde Devrim!</h2>
+        <p>Stok takibi hiç bu kadar kolay olmamıştı. İşletmenizi daha verimli hale getirmek için şimdi başlayın.</p>
+        <a href="http://localhost/proje/login.php" target="blank"><button>Ücretsiz Deneyin</button></a>
+    </section>
+
+    <section id="features" class="features">
+        <div class="feature">
+            <h3>Kolay Kullanım</h3>
+            <p>Karmaşık işlemlerle uğraşmadan envanterinizi yönetin.</p>
+        </div>
+        <div class="feature">
+            <h3>Güçlü Raporlama</h3>
+            <p>Stok durumunuzu analiz edin ve kararlarınızı veriye dayalı alın.</p>
+        </div>
+        <div class="feature">
+            <h3>Mobil Uyumluluk</h3>
+            <p>Her yerden erişim imkanı ile işlerinizi takip edin.</p>
+        </div>
+        <div class="feature">
+            <h3>Entegre Çözümler</h3>
+            <p>Sipariş ve depo yönetimini entegre ederek iş yükünüzü azaltın.</p>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <img src="http://localhost/img/a.jpg">
+        <img src="http://localhost/img/b.jpg">
+        <img src="http://localhost/img/c.png">
+        <img src="http://localhost/img/d.png">
+    </section>
+
+    <section id="cta" class="cta">
+        <h2>İşletmenizi Bir Üst Seviyeye Taşıyın</h2>
+        <p>Hemen şimdi stok takip programımızı deneyerek işlerinizi kolaylaştırmaya başlayın!</p>
+        <a href="satis.html" target="blank"><button>Demo Talep Edin</button></a>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Stok Takip Programı. Tüm Hakları Saklıdır.</p>
+    </footer>
+<!-- Font Awesome kütüphanesini dahil et -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<!-- Sayfaya gitmek için buton -->
+<button id="scrollToTopBtn" title="Sayfaya Git">
+    <i class="fas fa-arrow-up"></i> <!-- Font Awesome ok ikonu -->
+</button>
+
+<script type="text/javascript">
+   // Sayfayı kaydırmak için buton
+let mybutton = document.getElementById("scrollToTopBtn");
+
+// Sayfa 20px'den fazla kaydırıldığında buton görünsün
+window.onscroll = function() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    mybutton.style.display = "block";
+  } else {
+    mybutton.style.display = "none";
+  }
+};
+
+// Butona tıklandığında sayfayı yukarı kaydır
+mybutton.onclick = function() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+};
+
+</script>
+<style type="text/css">
+/* Sayfaya git butonunun görünümü */
+#scrollToTopBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border: none;
+    border-radius: 50%;
+    padding: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: none; /* Başlangıçta görünmez */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+#scrollToTopBtn:hover {
+    transform: scale(1.1);  /* Hover durumunda buton büyür */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+#scrollToTopBtn:focus {
+    outline: none;  /* Focus efekti */
+}
+
+</style>
+</button>
+</body>
+</html>

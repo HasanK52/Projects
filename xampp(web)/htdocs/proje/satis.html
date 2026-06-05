@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Takip Programı Satış</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .description {
+            margin-bottom: 20px;
+        }
+        .pricing {
+            margin: 20px 0;
+        }
+        .pricing h3 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        .price-option {
+            margin-bottom: 15px;
+        }
+        .price-option span {
+            font-weight: bold;
+        }
+        .cta {
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1em;
+            color: white;
+            background-color: #4CAF50;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #f1f1f1;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>RAX</h1>
+    </header>
+    <div class="container">
+        <h2>Stok Takip Programı</h2>
+        <p class="description">
+            İşletmenizin stoklarını kolayca yönetebileceğiniz, kullanıcı dostu bir stok takip programı. 
+            Satışlarınızı ve stok durumunuzu anlık olarak takip edin, işletmenizi bir üst seviyeye taşıyın.
+        </p>
+        <form action="subscribe.php" method="POST">
+            <div class="pricing">
+                <h3>Fiyat Seçenekleri</h3>
+                <div class="price-option">
+                    <label>
+                        <input type="radio" name="subscription" value="demo" required>
+                        <span>Demo Sürüm:</span> Ücretsiz (30 Günlük Deneme)
+                    </label>
+                </div>
+                <div class="price-option">
+                    <label>
+                        <input type="radio" name="subscription" value="monthly">
+                        <span>Aylık Abonelik:</span> 999 TL / Ay
+                    </label>
+                </div>
+                <div class="price-option">
+                    <label>
+                        <input type="radio" name="subscription" value="yearly">
+                        <span>Yıllık Abonelik:</span> 9999 TL / Yıl (2 Ay Ücretsiz!)
+                    </label>
+                </div>
+            </div>
+            <div class="cta">
+                <button type="submit" class="btn">Satın Al</button>
+            </div>
+        </form>
+    </div>
+    <footer>
+        <p>© 2024 Stok Takip Programı. Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim Verileri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #0078D7;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #005bb5;
+            padding: 1rem 0;
+        }
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        main {
+            padding: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+        }
+        th {
+            background-color: #0078D7;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admin Paneli</h1>
+    </header>
+    <nav>
+        <a href="proje/admin.php">Ana Sayfa</a>
+        <a href="proje/adiletisim.php">İletişim</a>
+        <a href="logout.php">Çıkış Yap</a>
+    </nav>
+    <main>
+        <h2>İletişim Mesajları</h2>
+        <p>Burada kullanıcıların iletişim formu aracılığıyla gönderdiği mesajları görüntüleyebilirsiniz.</p>
+
+        <!-- İletişim Tablosu -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ad</th>
+                    <th>E-Posta</th>
+                    <th>Mesaj</th>
+                    <th>Tarih</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($contacts as $contact): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($contact['id']) ?></td>
+                        <td><?= htmlspecialchars($contact['ad']) ?></td>
+                        <td><?= htmlspecialchars($contact['email']) ?></td>
+                        <td><?= htmlspecialchars($contact['mesaj']) ?></td>
+                        <td><?= htmlspecialchars($contact['tarih']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
